@@ -1,0 +1,69 @@
+# =========================
+# Environment variables
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# Dependencies
+# =========================
+node_modules/
+vendor/
+.venv/
+venv/
+env/
+
+# =========================
+# Build / dist
+# =========================
+dist/
+build/
+target/
+out/
+
+# =========================
+# Logs
+# =========================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# =========================
+# Runtime / temp files
+# =========================
+tmp/
+temp/
+*.pid
+*.seed
+*.pid.lock
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# IDE / Editor
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-workspace
+*.sublime-project
+
+# =========================
+# Testing / coverage
+# =========================
+coverage/
+.nyc_output/
+htmlcov/
+.tox/
+.pytest_cache/
+
+# =========================
+# Python
