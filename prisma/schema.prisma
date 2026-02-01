@@ -1,0 +1,66 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+// User Management & Access Control
+enum Role {
+  ADMIN
+  ARTIST
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String   
+  role      Role     @default(ARTIST)
+  isEnabled Boolean  @default(true)
+  isDeleted Boolean @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  contents  Content[]
+}
+
+
+enum ContentStatus {
+  PENDING
+  APPROVED
+  UPLOADED
+}
+
+model Content {
+  id          String        @id @default(uuid())
+  title       String
+  description String?
+  contentLink String
+  status      ContentStatus @default(PENDING)
+  
+  // Relations
+  artistId    String
+  artist      User          @relation(fields: [artistId], references: [id])
+  
+  // Revenue and View Metrics
+  metrics     Metric[]      @relation("ContentMetrics")
+
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+// Platform-wise Metrics (Optional)
+model Metric {
+  id            String   @id @default(cuid())
+  platformName  String   
+  viewCount     Int      @default(0)
+  revenue       Float    @default(0.0)
+  recordedAt    DateTime @default(now())
+
+  // Relation to Content
+  contentId     String
+  content       Content  @relation("ContentMetrics", fields: [contentId], references: [id])
+}
+
